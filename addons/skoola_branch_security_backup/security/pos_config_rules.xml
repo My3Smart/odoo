@@ -1,0 +1,18 @@
+<odoo>
+    <record id="rule_skoola_branch_pos_config" model="ir.rule">
+        <field name="name">Skoola - Branch POS Configuration</field>
+        <field name="model_id" ref="point_of_sale.model_pos_config"/>
+
+        <field name="groups"
+               eval="[(4, ref('skoola_branch_security.group_skoola_branch_worker'))]"/>
+
+        <field name="domain_force">
+            [('picking_type_id.warehouse_id', '=', user.skoola_warehouse_id.id)]
+        </field>
+
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+</odoo>

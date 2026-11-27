@@ -1,0 +1,21 @@
+﻿<odoo>
+    <record id="rule_skoola_branch_stock_location" model="ir.rule">
+        <field name="name">Skoola - Branch Stock Locations</field>
+        <field name="model_id" ref="stock.model_stock_location"/>
+        <field name="groups"
+               eval="[(4, ref('skoola_branch_security.group_skoola_branch_worker'))]"/>
+
+        <field name="domain_force">
+            [
+                '|',
+                ('id', 'child_of', user.skoola_warehouse_id.lot_stock_id.id),
+                ('usage', 'in', ['customer', 'supplier', 'inventory', 'production', 'transit'])
+            ]
+        </field>
+
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+</odoo>

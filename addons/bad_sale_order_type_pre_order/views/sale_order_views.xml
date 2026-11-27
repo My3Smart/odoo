@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- Inherit sale order search view for quotation. #T7005 -->
+    <record
+        id="bad_sale_order_type_pre_order_view_search_base_type_inherit_quotation"
+        model="ir.ui.view"
+    >
+        <field name="name">
+            bad.sale.order.type.pre.order.search.base.type.inherit.quotation
+        </field>
+        <field name="model">sale.order</field>
+        <field
+            name="inherit_id"
+            ref="sale_order_base_type.sale_order_base_type_view_search_inherit_quotation"
+        />
+        <field name="arch" type="xml">
+            <!-- Added new filter for the pre order. #T7005 -->
+            <xpath expr="//filter[@name='normal_order']" position="after">
+                <filter
+                    string="Pre Order"
+                    name="pre_order"
+                    domain="[('order_type', '=', 'pre_order')]"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit sale order search view for sale. #T7005 -->
+    <record
+        id="bad_sale_order_type_pre_order_view_search_base_type_inherit_sale"
+        model="ir.ui.view"
+    >
+        <field name="name">
+            bad.sale.order.type.pre.order.search.base.type.inherit.sale
+        </field>
+        <field name="model">sale.order</field>
+        <field
+            name="inherit_id"
+            ref="sale_order_base_type.sale_order_base_type_view_search_inherit_sale"
+        />
+        <field name="arch" type="xml">
+            <!-- Added new filter for the pre order. #T7005 -->
+            <xpath expr="//filter[@name='normal_order']" position="after">
+                <filter
+                    string="Pre Order"
+                    name="pre_order"
+                    domain="[('order_type', '=', 'pre_order')]"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

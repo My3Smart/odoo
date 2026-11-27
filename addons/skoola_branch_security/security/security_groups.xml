@@ -1,0 +1,5 @@
+<odoo>
+    <record id="group_skoola_branch_worker" model="res.groups">
+        <field name="name">Skoola Branch Worker</field>
+    </record>
+</odoo>
